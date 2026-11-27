@@ -33,7 +33,7 @@ DATA_DIR = Path("data/raw")
 
 
 def find_data_file(directory: Path = DATA_DIR) -> Path:
-    for pattern in ("*.zip", "*full*.arff", "*.arff", "*.csv"):
+    for pattern in ("*full*.arff", "*.arff", "*.csv", "*.zip"):
         matches = sorted(directory.glob(pattern))
         if matches:
             return matches[0]

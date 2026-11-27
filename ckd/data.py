@@ -131,4 +131,10 @@ def _read_zip(path: Path) -> pd.DataFrame:
             return parse_arff(archive.read(arff[0]).decode("utf-8", errors="replace"))
         if csv:
             return pd.read_csv(io.BytesIO(archive.read(csv[0])), dtype=str)
+        if any(n.lower().endswith(".rar") for n in names):
+            raise DataError(
+                f"{path.name} contains a .rar archive (that's how UCI ships this dataset). "
+                "Extract it (e.g. with The Unarchiver or `unar`) and use chronic_kidney_disease_full.arff. "
+                "A copy is already included at data/raw/chronic_kidney_disease_full.arff."
+            )
     raise DataError(f"No .arff or .csv file inside {path.name}")

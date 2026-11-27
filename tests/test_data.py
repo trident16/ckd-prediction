@@ -76,6 +76,15 @@ def test_uci_zip_download_is_read(tmp_path):
     assert len(load_dataset(path)) == 20
 
 
+def test_zip_with_only_a_rar_inside_explains_what_to_do(tmp_path):
+    path = tmp_path / "chronic+kidney+disease.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("Chronic_Kidney_Disease.rar", b"Rar!\x1a\x07\x00")
+
+    with pytest.raises(DataError, match="contains a .rar archive"):
+        load_dataset(path)
+
+
 def test_unknown_labels_and_missing_columns_are_errors():
     raw = make_raw_rows(n=5)
     raw.loc[0, TARGET] = "maybe"
