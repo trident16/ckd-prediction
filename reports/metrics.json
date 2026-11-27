@@ -1,0 +1,301 @@
+{
+  "trained_at": "2026-11-27T01:12:41+00:00",
+  "data_file": "chronic_kidney_disease_full.arff",
+  "dataset": {
+    "patients": 400,
+    "ckd": 250,
+    "not_ckd": 150,
+    "missing_by_feature_pct": {
+      "age": 2.2,
+      "bp": 3.0,
+      "sg": 11.8,
+      "al": 11.5,
+      "su": 12.2,
+      "rbc": 38.0,
+      "pc": 16.2,
+      "pcc": 1.0,
+      "ba": 1.0,
+      "bgr": 11.0,
+      "bu": 4.8,
+      "sc": 4.2,
+      "sod": 21.8,
+      "pot": 22.0,
+      "hemo": 13.0,
+      "pcv": 17.8,
+      "wbcc": 26.5,
+      "rbcc": 32.8,
+      "htn": 0.5,
+      "dm": 0.5,
+      "cad": 0.5,
+      "appet": 0.2,
+      "pe": 0.2,
+      "ane": 0.2
+    }
+  },
+  "split": {
+    "train": 320,
+    "test": 80,
+    "seed": 42,
+    "cv_folds": 5
+  },
+  "best_model": "Gradient Boosting",
+  "cross_validation": [
+    {
+      "model": "Baseline (always predicts CKD)",
+      "accuracy": 0.625,
+      "accuracy_std": 0.0,
+      "precision": 0.625,
+      "precision_std": 0.0,
+      "recall": 1.0,
+      "recall_std": 0.0,
+      "f1": 0.7692,
+      "f1_std": 0.0,
+      "roc_auc": 0.5,
+      "roc_auc_std": 0.0
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9812,
+      "accuracy_std": 0.0182,
+      "precision": 0.9905,
+      "precision_std": 0.019,
+      "recall": 0.98,
+      "recall_std": 0.0292,
+      "f1": 0.9848,
+      "f1_std": 0.015,
+      "roc_auc": 0.9994,
+      "roc_auc_std": 0.0013
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9906,
+      "accuracy_std": 0.0125,
+      "precision": 0.9856,
+      "precision_std": 0.0191,
+      "recall": 1.0,
+      "recall_std": 0.0,
+      "f1": 0.9927,
+      "f1_std": 0.0098,
+      "roc_auc": 0.9995,
+      "roc_auc_std": 0.0008
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.9969,
+      "accuracy_std": 0.0062,
+      "precision": 1.0,
+      "precision_std": 0.0,
+      "recall": 0.995,
+      "recall_std": 0.01,
+      "f1": 0.9975,
+      "f1_std": 0.0051,
+      "roc_auc": 0.9998,
+      "roc_auc_std": 0.0004
+    }
+  ],
+  "test": {
+    "Baseline (always predicts CKD)": {
+      "accuracy": 0.625,
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1": 0.7692307692307693,
+      "roc_auc": 0.5,
+      "confusion_matrix": {
+        "true_negative": 0,
+        "false_positive": 30,
+        "false_negative": 0,
+        "true_positive": 50
+      }
+    },
+    "Logistic Regression": {
+      "accuracy": 0.975,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9795918367346939,
+      "roc_auc": 0.9993333333333333,
+      "confusion_matrix": {
+        "true_negative": 30,
+        "false_positive": 0,
+        "false_negative": 2,
+        "true_positive": 48
+      }
+    },
+    "Random Forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "true_negative": 30,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_positive": 50
+      }
+    },
+    "Gradient Boosting": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "true_negative": 30,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_positive": 50
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "sg",
+      "importance": 0.0255,
+      "std": 0.0121,
+      "description": "Urine specific gravity"
+    },
+    {
+      "feature": "hemo",
+      "importance": 0.0126,
+      "std": 0.007,
+      "description": "Hemoglobin (g/dl)"
+    },
+    {
+      "feature": "sc",
+      "importance": 0.008,
+      "std": 0.0062,
+      "description": "Serum creatinine (mg/dl)"
+    },
+    {
+      "feature": "al",
+      "importance": 0.0065,
+      "std": 0.0045,
+      "description": "Urine albumin (0-5)"
+    },
+    {
+      "feature": "su",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Urine sugar (0-5)"
+    },
+    {
+      "feature": "rbc",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Red blood cells in urine"
+    },
+    {
+      "feature": "bp",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Blood pressure (mm/Hg)"
+    },
+    {
+      "feature": "age",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Age (years)"
+    },
+    {
+      "feature": "pcc",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Pus cell clumps"
+    },
+    {
+      "feature": "pc",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Pus cells in urine"
+    },
+    {
+      "feature": "bgr",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Blood glucose random (mg/dl)"
+    },
+    {
+      "feature": "ba",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Bacteria in urine"
+    },
+    {
+      "feature": "bu",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Blood urea (mg/dl)"
+    },
+    {
+      "feature": "sod",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Sodium (mEq/L)"
+    },
+    {
+      "feature": "pot",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Potassium (mEq/L)"
+    },
+    {
+      "feature": "pcv",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Packed cell volume (%)"
+    },
+    {
+      "feature": "wbcc",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "White blood cell count (cells/cumm)"
+    },
+    {
+      "feature": "rbcc",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Red blood cell count (millions/cmm)"
+    },
+    {
+      "feature": "htn",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Hypertension"
+    },
+    {
+      "feature": "dm",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Diabetes mellitus"
+    },
+    {
+      "feature": "cad",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Coronary artery disease"
+    },
+    {
+      "feature": "appet",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Appetite"
+    },
+    {
+      "feature": "pe",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Pedal edema"
+    },
+    {
+      "feature": "ane",
+      "importance": 0.0,
+      "std": 0.0,
+      "description": "Anemia"
+    }
+  ],
+  "versions": {
+    "ckd": "0.1.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1"
+  }
+}
